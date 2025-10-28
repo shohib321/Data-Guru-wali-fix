@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaliMurid+</title>
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            --primary: #1976d2;
+            --primary-dark: #1565c0;
+            --secondary: #388e3c;
+            --secondary-dark: #2e7d32;
+            --danger: #d32f2f;
+            --warning: #f57c00;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --white: #ffffff;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+            --whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .menu-button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+        
+        /* Main Layout */
+        main {
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Search dan Filter */
+        .search-filter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--light-gray);
+            background-color: var(--white);
+            border-radius: var(--radius);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Student List */
+        .student-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .student-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .student-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .student-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .student-class {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .score-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        
+        .score-green {
+            background-color: var(--secondary);
+        }
+        
+        .score-yellow {
+            background-color: var(--warning);
+        }
+        
+        .score-red {
+            background-color: var(--danger);
+        }
+        
+        .student-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: var(--white);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-small {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 1rem;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: modalFadeIn 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 10;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-body {
+            padding: 1rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 1rem;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .data-table th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+        
+        /* Snackbar */
+        .snackbar {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 1100;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .snackbar.show {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: snackbarFadeIn 0.3s;
+        }
+        
+        @keyframes snackbarFadeIn {
+            from { opacity: 0; bottom: 0; }
+            to { opacity: 1; bottom: 1rem; }
+        }
+        
+        .snackbar-undo {
+            color: var(--warning);
+            margin-left: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        
+        .mt-2 {
+            margin-top: 1rem;
+        }
+        
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* PDF Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #pdfContent, #pdfContent * {
+                visibility: visible;
+            }
+            #pdfContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        
+        .pdf-container {
+            background: white;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .pdf-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pdf-section {
+            margin-bottom: 25px;
+        }
+        
+        .pdf-section-title {
+            background-color: var(--light);
+            padding: 10px;
+            font-weight: bold;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .pdf-table th, .pdf-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .pdf-table th {
+            background-color: var(--light);
+        }
+        
+        .summary-box {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .summary-item {
+            flex: 1;
+            min-width: 150px;
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin: 5px;
+        }
+        
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        /* WhatsApp Modal Styles */
+        .whatsapp-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .whatsapp-option {
+            padding: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-option:hover {
+            border-color: var(--primary);
+            background-color: rgba(25, 118, 210, 0.05);
+        }
+        
+        .whatsapp-option.selected {
+            border-color: var(--whatsapp);
+            background-color: rgba(37, 211, 102, 0.1);
+        }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .option-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .message-preview {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1rem;
+            white-space: pre-wrap;
+            font-family: inherit;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .search-filter-container {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .search-box {
+                flex: 1;
+            }
+            
+            .filter-buttons {
+                flex: none;
+            }
+            
+            .student-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                margin: 2rem auto;
+                max-width: 600px;
+            }
+            
+            .whatsapp-options {
+                flex-direction: row;
+            }
+            
+            .whatsapp-option {
+                flex: 1;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .student-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary);
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1 class="app-title">Guru Wali</h1>
+            <button class="menu-button" id="menuButton">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Search and Filter Section -->
+        <section class="search-filter-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari nama atau kelas...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="attention">Butuh Perhatian</button>
+                <button class="filter-btn" data-filter="high-score">Skor Tinggi</button>
+                <button class="filter-btn" data-filter="with-violation">Dengan Pelanggaran</button>
+            </div>
+        </section>
+
+        <!-- Student List Section -->
+        <section id="studentList" class="student-list">
+            <!-- Student cards will be populated by JavaScript -->
+        </section>
+
+        <!-- Export Buttons -->
+        <section class="text-center mt-2">
+            <button id="exportPDF" class="btn btn-primary">Export PDF Semua</button>
+            <button id="exportCSV" class="btn btn-secondary">Export CSV</button>
+            <button id="exportJSON" class="btn btn-outline">Download Backup (JSON)</button>
+        </section>
+    </main>
+
+    <!-- Student Detail Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalStudentName">Detail Siswa</h2>
+                <button class="close-button" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <div class="tab active" data-tab="profile">Profil</div>
+                    <div class="tab" data-tab="attendance">Kehadiran</div>
+                    <div class="tab" data-tab="violations">Pelanggaran</div>
+                    <div class="tab" data-tab="achievements">Prestasi</div>
+                    <div class="tab" data-tab="guidance">Bimbingan</div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profileTab" class="tab-content active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nama</label>
+                            <input type="text" id="editName" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kelas</label>
+                            <input type="text" id="editClass" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Lahir</label>
+                            <input type="date" id="editBirthDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">No. WhatsApp Wali</label>
+                            <input type="tel" id="editWhatsApp" class="form-control" placeholder="contoh: 6281234567890">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Hadir</label>
+                            <input type="number" id="editHadir" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Alpha</label>
+                            <input type="number" id="editAlpha" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sakit</label>
+                            <input type="number" id="editSakit" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ijin</label>
+                            <input type="number" id="editIjin" class="form-control">
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="saveProfile" class="btn btn-primary">Simpan Profil</button>
+                        <button id="exportStudentPDF" class="btn btn-secondary">Export PDF Siswa</button>
+                        <button id="sendWhatsApp" class="btn btn-whatsapp">Kirim WhatsApp</button>
+                    </div>
+                </div>
+
+                <!-- Attendance Tab -->
+                <div id="attendanceTab" class="tab-content">
+                    <h3>Statistik Kehadiran</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Jenis</th>
+                                <th>Jumlah</th>
+                                <th>Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceStats">
+                            <!-- Attendance stats will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Violations Tab -->
+                <div id="violationsTab" class="tab-content">
+                    <div class="action-buttons mb-2">
+                        <button id="addViolation" class="btn btn-primary">Tambah Pelanggaran</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Poin</th>
+                                <th>Catatan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="violationsList">
+                            <!-- Violations list will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Achievements Tab -->
+                <div id="achievementsTab" class="tab-content">
+                    <div class="action-buttons mb-2">
+                        <button id="addAchievement" class="btn btn-primary">Tambah Prestasi</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="achievementsList">
+                            <!-- Achievements list will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Guidance Tab -->
+                <div id="guidanceTab" class="tab-content">
+                    <div class="action-buttons mb-2">
+                        <button id="addGuidance" class="btn btn-primary">Tambah Bimbingan</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Guru</th>
+                                <th>Langkah</th>
+                                <th>Hasil</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guidanceList">
+                            <!-- Guidance list will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Violation Modal -->
+    <div id="violationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Tambah Pelanggaran</h2>
+                <button class="close-button" id="closeViolationModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="violationForm">
+                    <div class="form-group">
+                        <label class="form-label">Tanggal</label>
+                        <input type="date" id="violationDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jenis</label>
+                        <select id="violationType" class="form-control" required>
+                            <option value="ringan">Ringan</option>
+                            <option value="sedang">Sedang</option>
+                            <option value="berat">Berat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kategori</label>
+                        <input type="text" id="violationCategory" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Poin</label>
+                        <input type="number" id="violationPoints" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Catatan</label>
+                        <textarea id="violationNotes" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bukti (Foto)</label>
+                        <input type="file" id="violationEvidence" class="form-control" accept="image/*">
+                    </div>
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <button type="button" id="cancelViolation" class="btn btn-outline">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Achievement Modal -->
+    <div id="achievementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Tambah Prestasi</h2>
+                <button class="close-button" id="closeAchievementModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="achievementForm">
+                    <div class="form-group">
+                        <label class="form-label">Tanggal</label>
+                        <input type="date" id="achievementDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jenis</label>
+                        <input type="text" id="achievementType" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea id="achievementDescription" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <button type="button" id="cancelAchievement" class="btn btn-outline">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Guidance Modal -->
+    <div id="guidanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Tambah Bimbingan</h2>
+                <button class="close-button" id="closeGuidanceModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="guidanceForm">
+                    <div class="form-group">
+                        <label class="form-label">Tanggal</label>
+                        <input type="date" id="guidanceDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Guru</label>
+                        <input type="text" id="guidanceTeacher" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Langkah</label>
+                        <textarea id="guidanceSteps" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Hasil</label>
+                        <textarea id="guidanceResult" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <button type="button" id="cancelGuidance" class="btn btn-outline">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Modal -->
+    <div id="whatsappModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Kirim Pesan WhatsApp</h2>
+                <button class="close-button" id="closeWhatsAppModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Nomor WhatsApp Wali</label>
+                    <input type="tel" id="whatsappNumber" class="form-control" placeholder="contoh: 6281234567890" required>
+                </div>
+                
+                <div class="whatsapp-options">
+                    <div class="whatsapp-option" data-type="laporan-lengkap">
+                        <div class="option-title">
+                            <span>📊</span> Laporan Lengkap
+                        </div>
+                        <div class="option-description">
+                            Kirim laporan lengkap termasuk kehadiran, pelanggaran, prestasi, dan bimbingan
+                        </div>
+                    </div>
+                    <div class="whatsapp-option" data-type="pelanggaran-saja">
+                        <div class="option-title">
+                            <span>⚠️</span> Pelanggaran Saja
+                        </div>
+                        <div class="option-description">
+                            Hanya kirim informasi tentang pelanggaran yang dilakukan siswa
+                        </div>
+                    </div>
+                    <div class="whatsapp-option" data-type="prestasi-saja">
+                        <div class="option-title">
+                            <span>🏆</span> Prestasi Saja
+                        </div>
+                        <div class="option-description">
+                            Hanya kirim informasi tentang prestasi yang dicapai siswa
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Pesan Tambahan (Opsional)</label>
+                    <textarea id="additionalMessage" class="form-control" rows="3" placeholder="Tulis pesan tambahan untuk wali murid..."></textarea>
+                </div>
+                
+                <div class="message-preview" id="messagePreview">
+                    <!-- Message preview will be generated here -->
+                </div>
+                
+                <div class="action-buttons">
+                    <a id="sendWhatsAppButton" class="btn btn-whatsapp" target="_blank">
+                        <span class="spinner" id="whatsappSpinner" style="display: none;"></span>
+                        Buka WhatsApp
+                    </a>
+                    <button type="button" id="cancelWhatsApp" class="btn btn-outline">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Content (Hidden until export) -->
+    <div id="pdfContent" class="pdf-container" style="display: none;">
+        <!-- PDF content will be generated by JavaScript -->
+    </div>
+
+    <!-- Snackbar for undo actions -->
+    <div id="snackbar" class="snackbar">
+        <span id="snackbarMessage">Item telah dihapus</span>
+        <span id="snackbarUndo" class="snackbar-undo">Undo</span>
+    </div>
+
+    <script>
+        // Database Configuration
+        const DB_NAME = 'WaliMuridDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'indextb';
+
+        // Application State
+        let db = null;
+        let currentStudentId = null;
+        let lastDeletedItem = null;
+        let lastDeletedType = null;
+        let undoTimeout = null;
+        let currentMessageType = 'laporan-lengkap';
+
+        // Seed Data with WhatsApp numbers and birth dates
+        const seedStudents = [
+            { 
+                nama: "Gabriella Monica", 
+                kelas: "XII F3", 
+                hadir: 180, 
+                alpha: 2, 
+                sakit: 3, 
+                ijin: 1, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-05-15",
+                whatsapp_wali: "6281234567890",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Karunia Nikmatul Izzah", 
+                kelas: "XII F3", 
+                hadir: 175, 
+                alpha: 5, 
+                sakit: 2, 
+                ijin: 2, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-08-22",
+                whatsapp_wali: "6281234567891",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Maulidiva Nurbani Kamil", 
+                kelas: "XII F3", 
+                hadir: 182, 
+                alpha: 1, 
+                sakit: 1, 
+                ijin: 0, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-03-10",
+                whatsapp_wali: "6281234567892",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Melysa Sintia Bella", 
+                kelas: "XII F3", 
+                hadir: 178, 
+                alpha: 3, 
+                sakit: 2, 
+                ijin: 1, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-11-05",
+                whatsapp_wali: "6281234567893",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Novita Dwi Anggraini", 
+                kelas: "XII F3", 
+                hadir: 176, 
+                alpha: 4, 
+                sakit: 2, 
+                ijin: 2, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-07-18",
+                whatsapp_wali: "6281234567894",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Nur Rhomadani Fitria Wulandari", 
+                kelas: "XII F3", 
+                hadir: 179, 
+                alpha: 2, 
+                sakit: 1, 
+                ijin: 2, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-09-30",
+                whatsapp_wali: "6281234567895",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Putri Amalina Agustin", 
+                kelas: "XII F3", 
+                hadir: 181, 
+                alpha: 1, 
+                sakit: 1, 
+                ijin: 1, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-12-12",
+                whatsapp_wali: "6281234567896",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Sherly Aula Marbella", 
+                kelas: "XII F3", 
+                hadir: 177, 
+                alpha: 3, 
+                sakit: 2, 
+                ijin: 2, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-04-25",
+                whatsapp_wali: "6281234567897",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            },
+            { 
+                nama: "Siti Hikmatul Amelia", 
+                kelas: "XII F3", 
+                hadir: 180, 
+                alpha: 2, 
+                sakit: 1, 
+                ijin: 1, 
+                skor_pelanggaran: 0, 
+                tanggal_lahir: "2006-01-08",
+                whatsapp_wali: "6281234567898",
+                pelanggaran: [], 
+                prestasi: [], 
+                catatan_bimbingan: [], 
+                tanggal_daftar: new Date().toISOString() 
+            }
+        ];
+
+        // IndexedDB Functions
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    
+                    // Create object store if it doesn't exist
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        const store = db.createObjectStore(STORE_NAME, { 
+                            keyPath: 'id', 
+                            autoIncrement: true 
+                        });
+                        
+                        // Create indexes for efficient querying
+                        store.createIndex('nama', 'nama', { unique: false });
+                        store.createIndex('kelas', 'kelas', { unique: false });
+                        store.createIndex('skor_pelanggaran', 'skor_pelanggaran', { unique: false });
+                        
+                        // Add seed data
+                        seedStudents.forEach(student => {
+                            store.add(student);
+                        });
+                    }
+                };
+            });
+        }
+
+        function getAllStudents() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.getAll();
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve(request.result);
+            });
+        }
+
+        function getStudent(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.get(id);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve(request.result);
+            });
+        }
+
+        function updateStudent(student) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put(student);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve(request.result);
+            });
+        }
+
+        function deleteStudent(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.delete(id);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve(request.result);
+            });
+        }
+
+        function addPelanggaran(studentId, pelanggaran) {
+            return new Promise(async (resolve, reject) => {
+                try {
+                    const student = await getStudent(studentId);
+                    
+                    // Calculate default points based on violation type
+                    if (!pelanggaran.poin) {
+                        switch (pelanggaran.jenis) {
+                            case 'ringan': pelanggaran.poin = 1; break;
+                            case 'sedang': pelanggaran.poin = 5; break;
+                            case 'berat': pelanggaran.poin = 10; break;
+                            default: pelanggaran.poin = 1;
+                        }
+                    }
+                    
+                    // Add current date if not provided
+                    if (!pelanggaran.tanggal) {
+                        pelanggaran.tanggal = new Date().toISOString().split('T')[0];
+                    }
+                    
+                    student.pelanggaran.push(pelanggaran);
+                    student.skor_pelanggaran = calcSkor(student);
+                    
+                    await updateStudent(student);
+                    resolve(student);
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        function addPrestasi(studentId, prestasi) {
+            return new Promise(async (resolve, reject) => {
+                try {
+                    const student = await getStudent(studentId);
+                    
+                    // Add current date if not provided
+                    if (!prestasi.tanggal) {
+                        prestasi.tanggal = new Date().toISOString().split('T')[0];
+                    }
+                    
+                    student.prestasi.push(prestasi);
+                    await updateStudent(student);
+                    resolve(student);
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        function addCatatanBimbingan(studentId, catatan) {
+            return new Promise(async (resolve, reject) => {
+                try {
+                    const student = await getStudent(studentId);
+                    
+                    // Add current date if not provided
+                    if (!catatan.tanggal) {
+                        catatan.tanggal = new Date().toISOString().split('T')[0];
+                    }
+                    
+                    student.catatan_bimbingan.push(catatan);
+                    await updateStudent(student);
+                    resolve(student);
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        function calcSkor(student) {
+            return student.pelanggaran.reduce((total, pelanggaran) => total + pelanggaran.poin, 0);
+        }
+
+        // WhatsApp Message Generation
+        function generateWhatsAppMessage(student, messageType, additionalMessage = '') {
+            const totalDays = student.hadir + student.alpha + student.sakit + student.ijin;
+            const attendanceRate = totalDays > 0 ? (student.hadir / totalDays * 100).toFixed(1) : 0;
+            
+            let message = `*LAPORAN SISWA*\n`;
+            message += `Assalamualaikum wr wb Kepada Wali Santri  ${student.nama} . \n`;
+            message += `Berikut Laporan atas nama : \n`;
+            message += `Nama: ${student.nama}\n`;
+            message += `Kelas: ${student.kelas}\n`;
+            message += `Tanggal Lahir: ${student.tanggal_lahir ? new Date(student.tanggal_lahir).toLocaleDateString('id-ID') : 'Belum diisi'}\n\n`;
+            
+            if (messageType === 'laporan-lengkap' || messageType === 'pelanggaran-saja') {
+                message += `*PELANGGARAN*\n`;
+                if (student.pelanggaran.length > 0) {
+                    student.pelanggaran.forEach((violation, index) => {
+                        message += `${index + 1}. ${violation.tanggal} - ${violation.jenis.toUpperCase()} - ${violation.kategori} (${violation.poin} poin)\n`;
+                        if (violation.catatan) {
+                            message += `   Catatan: ${violation.catatan}\n`;
+                        }
+                    });
+                    message += `Total Skor Pelanggaran: ${student.skor_pelanggaran}\n`;
+                } else {
+                    message += `Tidak ada pelanggaran\n`;
+                }
+                message += `\n`;
+            }
+            
+            if (messageType === 'laporan-lengkap' || messageType === 'prestasi-saja') {
+                message += `*PRESTASI*\n`;
+                if (student.prestasi.length > 0) {
+                    student.prestasi.forEach((achievement, index) => {
+                        message += `${index + 1}. ${achievement.tanggal} - ${achievement.jenis}\n`;
+                        message += `   ${achievement.deskripsi}\n`;
+                    });
+                } else {
+                    message += `Belum ada prestasi\n`;
+                }
+                message += `\n`;
+            }
+            
+            if (messageType === 'laporan-lengkap') {
+                message += `*BIMBINGAN*\n`;
+                if (student.catatan_bimbingan.length > 0) {
+                    student.catatan_bimbingan.forEach((guidance, index) => {
+                        message += `${index + 1}. ${guidance.tanggal} - Oleh: ${guidance.guru}\n`;
+                        message += `   Langkah: ${guidance.langkah}\n`;
+                        message += `   Hasil: ${guidance.hasil}\n`;
+                    });
+                } else {
+                    message += `Belum ada catatan bimbingan\n`;
+                }
+                message += `\n`;
+            }
+            
+            // Add status and recommendation
+            let status = 'Baik';
+            let recommendation = 'Pertahankan prestasi akademik dan perilaku baiknya.';
+            
+            if (student.skor_pelanggaran >= 25) {
+                status = 'Kritis';
+                recommendation = 'Diperlukan pertemuan dengan orang tua/wali untuk membahas perkembangan siswa.';
+            } else if (student.skor_pelanggaran >= 10) {
+                status = 'Perlu Perhatian';
+                recommendation = 'Perlu monitoring lebih intensif terhadap perilaku siswa.';
+            }
+            
+            message += `*STATUS SISWA: ${status}*\n`;
+            message += `Rekomendasi: ${recommendation}\n\n`;
+            
+            // Add additional message if provided
+            if (additionalMessage.trim()) {
+                message += `*PESAN TAMBAHAN*\n`;
+                message += `${additionalMessage}\n\n`;
+            }
+            
+            message += `Wali Kelas XII F3 : Shohib Furqon Farizi_\n`;
+            message += `Tanggal: ${new Date().toLocaleDateString('id-ID')}`;
+            
+            return message;
+        }
+
+        // UI Functions
+        function renderStudentList(students = []) {
+            const studentList = document.getElementById('studentList');
+            studentList.innerHTML = '';
+            
+            if (students.length === 0) {
+                studentList.innerHTML = '<p class="text-center">Tidak ada siswa yang ditemukan</p>';
+                return;
+            }
+            
+            students.forEach(student => {
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                
+                // Determine score badge color
+                let scoreClass = 'score-green';
+                if (student.skor_pelanggaran >= 25) {
+                    scoreClass = 'score-red';
+                } else if (student.skor_pelanggaran >= 10) {
+                    scoreClass = 'score-yellow';
+                }
+                
+                card.innerHTML = `
+                    <div class="student-header">
+                        <div>
+                            <div class="student-name">${student.nama}</div>
+                            <div class="student-class">${student.kelas}</div>
+                        </div>
+                        <div class="score-badge ${scoreClass}">${student.skor_pelanggaran} poin</div>
+                    </div>
+                    <div class="student-details">
+                        <div>Hadir: ${student.hadir}</div>
+                        <div>Alpha: ${student.alpha}</div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary view-student" data-id="${student.id}">Detail</button>
+                        <button class="btn btn-outline export-pdf-student" data-id="${student.id}">PDF</button>
+                        <button class="btn btn-whatsapp send-whatsapp" data-id="${student.id}">WhatsApp</button>
+                    </div>
+                `;
+                
+                studentList.appendChild(card);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.view-student').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const studentId = parseInt(e.target.dataset.id);
+                    showStudentDetail(studentId);
+                });
+            });
+            
+            document.querySelectorAll('.export-pdf-student').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const studentId = parseInt(e.target.dataset.id);
+                    generateStudentPDF(studentId);
+                });
+            });
+            
+            document.querySelectorAll('.send-whatsapp').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const studentId = parseInt(e.target.dataset.id);
+                    showWhatsAppModal(studentId);
+                });
+            });
+        }
+
+        async function showStudentDetail(studentId, activeTab = 'profile') {
+            try {
+                const student = await getStudent(studentId);
+                currentStudentId = studentId;
+                
+                // Update modal title
+                document.getElementById('modalStudentName').textContent = student.nama;
+                
+                // Populate profile tab
+                document.getElementById('editName').value = student.nama;
+                document.getElementById('editClass').value = student.kelas;
+                document.getElementById('editBirthDate').value = student.tanggal_lahir || '';
+                document.getElementById('editWhatsApp').value = student.whatsapp_wali || '';
+                document.getElementById('editHadir').value = student.hadir;
+                document.getElementById('editAlpha').value = student.alpha;
+                document.getElementById('editSakit').value = student.sakit;
+                document.getElementById('editIjin').value = student.ijin;
+                
+                // Populate attendance tab
+                renderAttendanceStats(student);
+                
+                // Populate violations tab
+                renderViolationsList(student);
+                
+                // Populate achievements tab
+                renderAchievementsList(student);
+                
+                // Populate guidance tab
+                renderGuidanceList(student);
+                
+                // Activate the requested tab
+                switchTab(activeTab);
+                
+                // Show modal
+                document.getElementById('studentModal').style.display = 'block';
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        function renderAttendanceStats(student) {
+            const attendanceStats = document.getElementById('attendanceStats');
+            const total = student.hadir + student.alpha + student.sakit + student.ijin;
+            
+            if (total === 0) {
+                attendanceStats.innerHTML = '<tr><td colspan="3" class="text-center">Tidak ada data kehadiran</td></tr>';
+                return;
+            }
+            
+            attendanceStats.innerHTML = `
+                <tr>
+                    <td>Hadir</td>
+                    <td>${student.hadir}</td>
+                    <td>${((student.hadir / total) * 100).toFixed(1)}%</td>
+                </tr>
+                <tr>
+                    <td>Alpha</td>
+                    <td>${student.alpha}</td>
+                    <td>${((student.alpha / total) * 100).toFixed(1)}%</td>
+                </tr>
+                <tr>
+                    <td>Sakit</td>
+                    <td>${student.sakit}</td>
+                    <td>${((student.sakit / total) * 100).toFixed(1)}%</td>
+                </tr>
+                <tr>
+                    <td>Ijin</td>
+                    <td>${student.ijin}</td>
+                    <td>${((student.ijin / total) * 100).toFixed(1)}%</td>
+                </tr>
+            `;
+        }
+
+        function renderViolationsList(student) {
+            const violationsList = document.getElementById('violationsList');
+            
+            if (student.pelanggaran.length === 0) {
+                violationsList.innerHTML = '<tr><td colspan="6" class="text-center">Tidak ada pelanggaran</td></tr>';
+                return;
+            }
+            
+            violationsList.innerHTML = student.pelanggaran.map((violation, index) => `
+                <tr>
+                    <td>${violation.tanggal}</td>
+                    <td>${violation.jenis}</td>
+                    <td>${violation.kategori}</td>
+                    <td>${violation.poin}</td>
+                    <td>${violation.catatan || '-'}</td>
+                    <td>
+                        <button class="btn btn-outline btn-small delete-violation" data-index="${index}">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-violation').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    deleteViolation(index);
+                });
+            });
+        }
+
+        function renderAchievementsList(student) {
+            const achievementsList = document.getElementById('achievementsList');
+            
+            if (student.prestasi.length === 0) {
+                achievementsList.innerHTML = '<tr><td colspan="4" class="text-center">Tidak ada prestasi</td></tr>';
+                return;
+            }
+            
+            achievementsList.innerHTML = student.prestasi.map((achievement, index) => `
+                <tr>
+                    <td>${achievement.tanggal}</td>
+                    <td>${achievement.jenis}</td>
+                    <td>${achievement.deskripsi}</td>
+                    <td>
+                        <button class="btn btn-outline btn-small delete-achievement" data-index="${index}">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-achievement').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    deleteAchievement(index);
+                });
+            });
+        }
+
+        function renderGuidanceList(student) {
+            const guidanceList = document.getElementById('guidanceList');
+            
+            if (student.catatan_bimbingan.length === 0) {
+                guidanceList.innerHTML = '<tr><td colspan="5" class="text-center">Tidak ada catatan bimbingan</td></tr>';
+                return;
+            }
+            
+            guidanceList.innerHTML = student.catatan_bimbingan.map((guidance, index) => `
+                <tr>
+                    <td>${guidance.tanggal}</td>
+                    <td>${guidance.guru}</td>
+                    <td>${guidance.langkah}</td>
+                    <td>${guidance.hasil}</td>
+                    <td>
+                        <button class="btn btn-outline btn-small delete-guidance" data-index="${index}">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-guidance').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    deleteGuidance(index);
+                });
+            });
+        }
+
+        function switchTab(tabName) {
+            // Deactivate all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+        }
+
+        async function deleteViolation(index) {
+            try {
+                const student = await getStudent(currentStudentId);
+                lastDeletedItem = student.pelanggaran[index];
+                lastDeletedType = 'violation';
+                
+                student.pelanggaran.splice(index, 1);
+                student.skor_pelanggaran = calcSkor(student);
+                await updateStudent(student);
+                
+                renderViolationsList(student);
+                showSnackbar('Pelanggaran telah dihapus');
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        async function deleteAchievement(index) {
+            try {
+                const student = await getStudent(currentStudentId);
+                lastDeletedItem = student.prestasi[index];
+                lastDeletedType = 'achievement';
+                
+                student.prestasi.splice(index, 1);
+                await updateStudent(student);
+                
+                renderAchievementsList(student);
+                showSnackbar('Prestasi telah dihapus');
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        async function deleteGuidance(index) {
+            try {
+                const student = await getStudent(currentStudentId);
+                lastDeletedItem = student.catatan_bimbingan[index];
+                lastDeletedType = 'guidance';
+                
+                student.catatan_bimbingan.splice(index, 1);
+                await updateStudent(student);
+                
+                renderGuidanceList(student);
+                showSnackbar('Catatan bimbingan telah dihapus');
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        function showSnackbar(message) {
+            const snackbar = document.getElementById('snackbar');
+            const snackbarMessage = document.getElementById('snackbarMessage');
+            
+            snackbarMessage.textContent = message;
+            snackbar.classList.add('show');
+            
+            // Clear any existing timeout
+            if (undoTimeout) {
+                clearTimeout(undoTimeout);
+            }
+            
+            // Set timeout to hide snackbar
+            undoTimeout = setTimeout(() => {
+                snackbar.classList.remove('show');
+                lastDeletedItem = null;
+                lastDeletedType = null;
+            }, 5000);
+        }
+
+        function hideSnackbar() {
+            const snackbar = document.getElementById('snackbar');
+            snackbar.classList.remove('show');
+            
+            if (undoTimeout) {
+                clearTimeout(undoTimeout);
+                undoTimeout = null;
+            }
+        }
+
+        async function undoDelete() {
+            if (!lastDeletedItem || !lastDeletedType) return;
+            
+            try {
+                const student = await getStudent(currentStudentId);
+                
+                switch (lastDeletedType) {
+                    case 'violation':
+                        student.pelanggaran.push(lastDeletedItem);
+                        student.skor_pelanggaran = calcSkor(student);
+                        break;
+                    case 'achievement':
+                        student.prestasi.push(lastDeletedItem);
+                        break;
+                    case 'guidance':
+                        student.catatan_bimbingan.push(lastDeletedItem);
+                        break;
+                }
+                
+                await updateStudent(student);
+                
+                // Refresh the current tab
+                switchTab(document.querySelector('.tab.active').dataset.tab);
+                
+                hideSnackbar();
+                lastDeletedItem = null;
+                lastDeletedType = null;
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        // WhatsApp Modal Functions
+        async function showWhatsAppModal(studentId) {
+            try {
+                const student = await getStudent(studentId);
+                currentStudentId = studentId;
+                
+                // Set WhatsApp number
+                document.getElementById('whatsappNumber').value = student.whatsapp_wali || '';
+                
+                // Reset message type selection
+                document.querySelectorAll('.whatsapp-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                document.querySelector('.whatsapp-option[data-type="laporan-lengkap"]').classList.add('selected');
+                currentMessageType = 'laporan-lengkap';
+                
+                // Generate initial message preview
+                updateMessagePreview(student);
+                
+                // Show modal
+                document.getElementById('whatsappModal').style.display = 'block';
+                
+            } catch (error) {
+                showSnackbar('Error: ' + error.message);
+            }
+        }
+
+        function updateMessagePreview(student) {
+            const additionalMessage = document.getElementById('additionalMessage').value;
+            const message = generateWhatsAppMessage(student, currentMessageType, additionalMessage);
+            document.getElementById('messagePreview').textContent = message;
+            
+            // Update WhatsApp button link
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            if (whatsappNumber) {
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                document.getElementById('sendWhatsAppButton').href = whatsappUrl;
+            }
+        }
+
+        // PDF Generation Functions
+        async function generateStudentPDF(studentId) {
+            try {
+                const student = await getStudent(studentId);
+                const pdfContent = document.getElementById('pdfContent');
+                
+                // Generate PDF content
+                pdfContent.innerHTML = generatePDFContent(student);
+                
+                // Show PDF content for printing
+                pdfContent.style.display = 'block';
+                
+                // Trigger print
+                window.print();
+                
+                // Hide PDF content after printing
+                setTimeout(() => {
+                    pdfContent.style.display = 'none';
+                }, 500);
+                
+            } catch (error) {
+                showSnackbar('Error generating PDF: ' + error.message);
+            }
+        }
+
+        function generatePDFContent(student) {
+            const totalDays = student.hadir + student.alpha + student.sakit + student.ijin;
+            const attendanceRate = totalDays > 0 ? (student.hadir / totalDays * 100).toFixed(1) : 0;
+            
+            // Determine score color
+            let scoreColor = '#388e3c'; // green
+            if (student.skor_pelanggaran >= 25) {
+                scoreColor = '#d32f2f'; // red
+            } else if (student.skor_pelanggaran >= 10) {
+                scoreColor = '#f57c00'; // yellow
+            }
+            
+            return `
+                <div class="pdf-header">
+                <img src="https://smaunggulan.sch.id/webv2/wp-content/uploads/2025/07/ic_logo.png" alt="Logo SMA Unggulan">
+                    <h1>LAPORAN SISWA</h1>
+                    <h2>${student.nama} - ${student.kelas}</h2>
+                    <p>Dicetak pada: ${new Date().toLocaleDateString('id-ID')}</p>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Data Pribadi</div>
+                    <table class="pdf-table">
+                        <tr>
+                            <th>Nama</th>
+                            <td>${student.nama}</td>
+                            <th>Kelas</th>
+                            <td>${student.kelas}</td>
+                        </tr>
+                        <tr>
+                            <th>Tanggal Lahir</th>
+                            <td>${student.tanggal_lahir ? new Date(student.tanggal_lahir).toLocaleDateString('id-ID') : 'Belum diisi'}</td>
+                            <th>Status</th>
+                            <td>
+                                ${student.skor_pelanggaran < 10 ? 'Baik' : 
+                                  student.skor_pelanggaran < 25 ? 'Perlu Perhatian' : 'Kritis'}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>WhatsApp Wali</th>
+                            <td>${student.whatsapp_wali || 'Belum diisi'}</td>
+                            <th>Tanggal Daftar</th>
+                            <td>${new Date(student.tanggal_daftar).toLocaleDateString('id-ID')}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Riwayat Pelanggaran (Total: ${student.pelanggaran.length})</div>
+                    ${student.pelanggaran.length > 0 ? `
+                    <table class="pdf-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Poin</th>
+                                <th>Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${student.pelanggaran.map(violation => `
+                                <tr>
+                                    <td>${violation.tanggal}</td>
+                                    <td>${violation.jenis}</td>
+                                    <td>${violation.kategori}</td>
+                                    <td>${violation.poin}</td>
+                                    <td>${violation.catatan || '-'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    ` : '<p>Tidak ada catatan pelanggaran</p>'}
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Prestasi (Total: ${student.prestasi.length})</div>
+                    ${student.prestasi.length > 0 ? `
+                    <table class="pdf-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Deskripsi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${student.prestasi.map(achievement => `
+                                <tr>
+                                    <td>${achievement.tanggal}</td>
+                                    <td>${achievement.jenis}</td>
+                                    <td>${achievement.deskripsi}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    ` : '<p>Tidak ada catatan prestasi</p>'}
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Catatan Bimbingan (Total: ${student.catatan_bimbingan.length})</div>
+                    ${student.catatan_bimbingan.length > 0 ? `
+                    <table class="pdf-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Guru</th>
+                                <th>Langkah</th>
+                                <th>Hasil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${student.catatan_bimbingan.map(guidance => `
+                                <tr>
+                                    <td>${guidance.tanggal}</td>
+                                    <td>${guidance.guru}</td>
+                                    <td>${guidance.langkah}</td>
+                                    <td>${guidance.hasil}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    ` : '<p>Tidak ada catatan bimbingan</p>'}
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Rekomendasi</div>
+                    <p>
+                        ${student.skor_pelanggaran < 10 ? 
+                          'Siswa menunjukkan perilaku yang baik. Pertahankan prestasi ini.' : 
+                          student.skor_pelanggaran < 25 ? 
+                          'Siswa membutuhkan perhatian lebih. Perlu monitoring dan bimbingan intensif.' : 
+                          'Siswa memerlukan intervensi serius. Disarankan untuk melakukan pertemuan dengan orang tua/wali.'}
+                    </p>
+                </div>
+            `;
+        }
+
+        async function generateAllStudentsPDF() {
+            try {
+                const students = await getAllStudents();
+                const pdfContent = document.getElementById('pdfContent');
+                
+                // Generate PDF content for all students
+                pdfContent.innerHTML = `
+                    <div class="pdf-header">
+                        <h1>LAPORAN SEMUA SISWA</h1>
+                        <h2>Kelas XII F3</h2>
+                        <p>Dicetak pada: ${new Date().toLocaleDateString('id-ID')}</p>
+                    </div>
+                    
+                    ${students.map((student, index) => {
+                        const totalDays = student.hadir + student.alpha + student.sakit + student.ijin;
+                        const attendanceRate = totalDays > 0 ? (student.hadir / totalDays * 100).toFixed(1) : 0;
+                        
+                        return `
+                            <div class="pdf-section ${index > 0 ? 'page-break' : ''}">
+                                <div class="pdf-section-title">${student.nama} - ${student.kelas}</div>
+                                
+                                <div class="summary-box">
+                                    <div class="summary-item">
+                                        <div>Kehadiran</div>
+                                        <div class="summary-value">${attendanceRate}%</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div>Pelanggaran</div>
+                                        <div class="summary-value">${student.skor_pelanggaran}</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div>Prestasi</div>
+                                        <div class="summary-value">${student.prestasi.length}</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <div>Bimbingan</div>
+                                        <div class="summary-value">${student.catatan_bimbingan.length}</div>
+                                    </div>
+                                </div>
+                                
+                                <p><strong>Status:</strong> 
+                                    ${student.skor_pelanggaran < 10 ? 'Baik' : 
+                                      student.skor_pelanggaran < 25 ? 'Perlu Perhatian' : 'Kritis'}
+                                </p>
+                                
+                                <p><strong>Rekomendasi:</strong> 
+                                    ${student.skor_pelanggaran < 10 ? 
+                                      'Pertahankan prestasi' : 
+                                      student.skor_pelanggaran < 25 ? 
+                                      'Perlu monitoring lebih' : 
+                                      'Perlu intervensi serius'}
+                                </p>
+                            </div>
+                        `;
+                    }).join('')}
+                `;
+                
+                // Show PDF content for printing
+                pdfContent.style.display = 'block';
+                
+                // Trigger print
+                window.print();
+                
+                // Hide PDF content after printing
+                setTimeout(() => {
+                    pdfContent.style.display = 'none';
+                }, 500);
+                
+            } catch (error) {
+                showSnackbar('Error generating PDF: ' + error.message);
+            }
+        }
+
+        function exportToCSV(students) {
+            const headers = ['Nama', 'Kelas', 'Hadir', 'Alpha', 'Sakit', 'Ijin', 'Skor Pelanggaran'];
+            const csvContent = [
+                headers.join(','),
+                ...students.map(student => [
+                    `"${student.nama}"`,
+                    `"${student.kelas}"`,
+                    student.hadir,
+                    student.alpha,
+                    student.sakit,
+                    student.ijin,
+                    student.skor_pelanggaran
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'wali_murid_data.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportToJSON(students) {
+            const dataStr = JSON.stringify(students, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'wali_murid_backup.json');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Initialize database
+                await openDB();
+                
+                // Load and render students
+                const students = await getAllStudents();
+                renderStudentList(students);
+                
+                // Set up search functionality
+                document.getElementById('searchInput').addEventListener('input', async (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const allStudents = await getAllStudents();
+                    
+                    const filteredStudents = allStudents.filter(student => 
+                        student.nama.toLowerCase().includes(searchTerm) || 
+                        student.kelas.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    renderStudentList(filteredStudents);
+                });
+                
+                // Set up filter functionality
+                document.querySelectorAll('.filter-btn').forEach(button => {
+                    button.addEventListener('click', async (e) => {
+                        // Update active filter button
+                        document.querySelectorAll('.filter-btn').forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        e.target.classList.add('active');
+                        
+                        const filter = e.target.dataset.filter;
+                        const allStudents = await getAllStudents();
+                        let filteredStudents = [];
+                        
+                        switch (filter) {
+                            case 'all':
+                                filteredStudents = allStudents;
+                                break;
+                            case 'attention':
+                                filteredStudents = allStudents.filter(student => 
+                                    student.skor_pelanggaran >= 10 || 
+                                    student.alpha > 5
+                                );
+                                break;
+                            case 'high-score':
+                                filteredStudents = allStudents.filter(student => 
+                                    student.skor_pelanggaran >= 25
+                                );
+                                break;
+                            case 'with-violation':
+                                filteredStudents = allStudents.filter(student => 
+                                    student.pelanggaran.length > 0
+                                );
+                                break;
+                        }
+                        
+                        renderStudentList(filteredStudents);
+                    });
+                });
+                
+                // Modal close functionality
+                document.getElementById('closeModal').addEventListener('click', () => {
+                    document.getElementById('studentModal').style.display = 'none';
+                });
+                
+                // Tab switching
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const tabName = e.target.dataset.tab;
+                        switchTab(tabName);
+                    });
+                });
+                
+                // Save profile
+                document.getElementById('saveProfile').addEventListener('click', async () => {
+                    try {
+                        const student = await getStudent(currentStudentId);
+                        
+                        student.nama = document.getElementById('editName').value;
+                        student.kelas = document.getElementById('editClass').value;
+                        student.tanggal_lahir = document.getElementById('editBirthDate').value;
+                        student.whatsapp_wali = document.getElementById('editWhatsApp').value;
+                        student.hadir = parseInt(document.getElementById('editHadir').value) || 0;
+                        student.alpha = parseInt(document.getElementById('editAlpha').value) || 0;
+                        student.sakit = parseInt(document.getElementById('editSakit').value) || 0;
+                        student.ijin = parseInt(document.getElementById('editIjin').value) || 0;
+                        
+                        await updateStudent(student);
+                        
+                        // Refresh student list
+                        const students = await getAllStudents();
+                        renderStudentList(students);
+                        
+                        showSnackbar('Profil berhasil disimpan');
+                    } catch (error) {
+                        showSnackbar('Error: ' + error.message);
+                    }
+                });
+                
+                // Export student PDF
+                document.getElementById('exportStudentPDF').addEventListener('click', () => {
+                    generateStudentPDF(currentStudentId);
+                });
+                
+                // Send WhatsApp from student modal
+                document.getElementById('sendWhatsApp').addEventListener('click', () => {
+                    showWhatsAppModal(currentStudentId);
+                });
+                
+                // Add violation
+                document.getElementById('addViolation').addEventListener('click', () => {
+                    document.getElementById('violationModal').style.display = 'block';
+                    document.getElementById('violationDate').value = new Date().toISOString().split('T')[0];
+                    
+                    // Set default points based on type
+                    document.getElementById('violationType').addEventListener('change', (e) => {
+                        switch (e.target.value) {
+                            case 'ringan':
+                                document.getElementById('violationPoints').value = 1;
+                                break;
+                            case 'sedang':
+                                document.getElementById('violationPoints').value = 5;
+                                break;
+                            case 'berat':
+                                document.getElementById('violationPoints').value = 10;
+                                break;
+                        }
+                    });
+                });
+                
+                // Violation form submission
+                document.getElementById('violationForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    try {
+                        const violation = {
+                            tanggal: document.getElementById('violationDate').value,
+                            jenis: document.getElementById('violationType').value,
+                            kategori: document.getElementById('violationCategory').value,
+                            poin: parseInt(document.getElementById('violationPoints').value),
+                            catatan: document.getElementById('violationNotes').value
+                        };
+                        
+                        // Handle file upload if present
+                        const fileInput = document.getElementById('violationEvidence');
+                        if (fileInput.files.length > 0) {
+                            const file = fileInput.files[0];
+                            const reader = new FileReader();
+                            
+                            reader.onload = async (e) => {
+                                violation.bukti_url = e.target.result;
+                                await addPelanggaran(currentStudentId, violation);
+                                
+                                // Refresh violations list
+                                const student = await getStudent(currentStudentId);
+                                renderViolationsList(student);
+                                
+                                // Close modal and reset form
+                                document.getElementById('violationModal').style.display = 'none';
+                                document.getElementById('violationForm').reset();
+                                
+                                showSnackbar('Pelanggaran berhasil ditambahkan');
+                            };
+                            
+                            reader.readAsDataURL(file);
+                        } else {
+                            await addPelanggaran(currentStudentId, violation);
+                            
+                            // Refresh violations list
+                            const student = await getStudent(currentStudentId);
+                            renderViolationsList(student);
+                            
+                            // Close modal and reset form
+                            document.getElementById('violationModal').style.display = 'none';
+                            document.getElementById('violationForm').reset();
+                            
+                            showSnackbar('Pelanggaran berhasil ditambahkan');
+                        }
+                    } catch (error) {
+                        showSnackbar('Error: ' + error.message);
+                    }
+                });
+                
+                // Close violation modal
+                document.getElementById('closeViolationModal').addEventListener('click', () => {
+                    document.getElementById('violationModal').style.display = 'none';
+                });
+                
+                document.getElementById('cancelViolation').addEventListener('click', () => {
+                    document.getElementById('violationModal').style.display = 'none';
+                });
+                
+                // Add achievement
+                document.getElementById('addAchievement').addEventListener('click', () => {
+                    document.getElementById('achievementModal').style.display = 'block';
+                    document.getElementById('achievementDate').value = new Date().toISOString().split('T')[0];
+                });
+                
+                // Achievement form submission
+                document.getElementById('achievementForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    try {
+                        const achievement = {
+                            tanggal: document.getElementById('achievementDate').value,
+                            jenis: document.getElementById('achievementType').value,
+                            deskripsi: document.getElementById('achievementDescription').value
+                        };
+                        
+                        await addPrestasi(currentStudentId, achievement);
+                        
+                        // Refresh achievements list
+                        const student = await getStudent(currentStudentId);
+                        renderAchievementsList(student);
+                        
+                        // Close modal and reset form
+                        document.getElementById('achievementModal').style.display = 'none';
+                        document.getElementById('achievementForm').reset();
+                        
+                        showSnackbar('Prestasi berhasil ditambahkan');
+                    } catch (error) {
+                        showSnackbar('Error: ' + error.message);
+                    }
+                });
+                
+                // Close achievement modal
+                document.getElementById('closeAchievementModal').addEventListener('click', () => {
+                    document.getElementById('achievementModal').style.display = 'none';
+                });
+                
+                document.getElementById('cancelAchievement').addEventListener('click', () => {
+                    document.getElementById('achievementModal').style.display = 'none';
+                });
+                
+                // Add guidance
+                document.getElementById('addGuidance').addEventListener('click', () => {
+                    document.getElementById('guidanceModal').style.display = 'block';
+                    document.getElementById('guidanceDate').value = new Date().toISOString().split('T')[0];
+                });
+                
+                // Guidance form submission
+                document.getElementById('guidanceForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    try {
+                        const guidance = {
+                            tanggal: document.getElementById('guidanceDate').value,
+                            guru: document.getElementById('guidanceTeacher').value,
+                            langkah: document.getElementById('guidanceSteps').value,
+                            hasil: document.getElementById('guidanceResult').value
+                        };
+                        
+                        await addCatatanBimbingan(currentStudentId, guidance);
+                        
+                        // Refresh guidance list
+                        const student = await getStudent(currentStudentId);
+                        renderGuidanceList(student);
+                        
+                        // Close modal and reset form
+                        document.getElementById('guidanceModal').style.display = 'none';
+                        document.getElementById('guidanceForm').reset();
+                        
+                        showSnackbar('Catatan bimbingan berhasil ditambahkan');
+                    } catch (error) {
+                        showSnackbar('Error: ' + error.message);
+                    }
+                });
+                
+                // Close guidance modal
+                document.getElementById('closeGuidanceModal').addEventListener('click', () => {
+                    document.getElementById('guidanceModal').style.display = 'none';
+                });
+                
+                document.getElementById('cancelGuidance').addEventListener('click', () => {
+                    document.getElementById('guidanceModal').style.display = 'none';
+                });
+                
+                // WhatsApp Modal Functionality
+                document.getElementById('closeWhatsAppModal').addEventListener('click', () => {
+                    document.getElementById('whatsappModal').style.display = 'none';
+                });
+                
+                document.getElementById('cancelWhatsApp').addEventListener('click', () => {
+                    document.getElementById('whatsappModal').style.display = 'none';
+                });
+                
+                // WhatsApp message type selection
+                document.querySelectorAll('.whatsapp-option').forEach(option => {
+                    option.addEventListener('click', async () => {
+                        // Update selection
+                        document.querySelectorAll('.whatsapp-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        option.classList.add('selected');
+                        currentMessageType = option.dataset.type;
+                        
+                        // Update message preview
+                        const student = await getStudent(currentStudentId);
+                        updateMessagePreview(student);
+                    });
+                });
+                
+                // Update message preview when additional message changes
+                document.getElementById('additionalMessage').addEventListener('input', async () => {
+                    const student = await getStudent(currentStudentId);
+                    updateMessagePreview(student);
+                });
+                
+                // Update WhatsApp link when number changes
+                document.getElementById('whatsappNumber').addEventListener('input', async () => {
+                    const student = await getStudent(currentStudentId);
+                    updateMessagePreview(student);
+                });
+                
+                // Export functionality
+                document.getElementById('exportCSV').addEventListener('click', async () => {
+                    const students = await getAllStudents();
+                    exportToCSV(students);
+                });
+                
+                document.getElementById('exportJSON').addEventListener('click', async () => {
+                    const students = await getAllStudents();
+                    exportToJSON(students);
+                });
+                
+                document.getElementById('exportPDF').addEventListener('click', async () => {
+                    await generateAllStudentsPDF();
+                });
+                
+                // Undo functionality
+                document.getElementById('snackbarUndo').addEventListener('click', () => {
+                    undoDelete();
+                });
+                
+                // Close modals when clicking outside
+                window.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('modal')) {
+                        e.target.style.display = 'none';
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error initializing app:', error);
+                showSnackbar('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
